@@ -4,7 +4,11 @@ using UnityEngine;
 public class FloorBuilder : MonoBehaviour
 {
     [SerializeField] private Vector2Int floorSize;
+    
+    [Header("Debug")]
     [SerializeField] private bool showFloor = true;
+    [SerializeField] private Color defaultFloor = Color.yellow;
+    [SerializeField] private Color occupiedFloor = Color.orange;
     
     public Floor Build()
     {
@@ -26,12 +30,17 @@ public class FloorBuilder : MonoBehaviour
     {
         if (!showFloor) return;
         
-        Gizmos.color = Color.yellow;
         Floor floor = Build();
         foreach (KeyValuePair<Vector2Int, Tile> tile in floor.Tiles)
         {
+            Gizmos.color = defaultFloor;
+            if (!tile.Value.IsEmpty)
+            {
+                Gizmos.color = occupiedFloor;
+            }
+            
             Vector3 size = new(0.9f, 0.0f, 0.9f);
-            Vector3 center = new(tile.Key.x + 0.5f, 0.0f, tile.Key.y + 0.5f);
+            Vector3 center = new(tile.Key.x + 0.5f, 0.1f, tile.Key.y + 0.5f);
             Gizmos.DrawWireCube(center, size);
         }
     }
