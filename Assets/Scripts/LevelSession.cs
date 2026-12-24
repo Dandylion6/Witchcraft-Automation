@@ -1,16 +1,22 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class LevelSession : MonoBehaviour
 {
     [SerializeField] private FloorBuilder floorBuilder;
-    
-    public Floor Floor { get; private set; }
-    
+    [SerializeField] private LevelDefinition levelDefinition;
+
     private List<IStructure> structures = new();
 
-    private void Start()
+    public Floor Floor { get; private set; }
+    public StructureStock StructureStock { get; private set; }
+    public PlacementState Placement { get; private set; }
+
+    private void Awake()
     {
         Floor = floorBuilder.Build();
+        StructureStock = new StructureStock(levelDefinition.CreateStock());
+        Placement = new PlacementState(Floor, StructureStock);
     }
 }
