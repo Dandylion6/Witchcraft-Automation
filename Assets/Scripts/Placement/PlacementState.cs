@@ -12,10 +12,13 @@ public enum Direction
 public class PlacementState
 {
     public event Action Changed;
+    public event Action<Tile> Placed;
     
     public StructureDefinition Selected { get; private set;  }
     public Vector2Int? Position { get;  private set; }
     public Direction Facing { get;  private set; }
+
+    public bool IsPlacing => Selected != null;
 
     private readonly Floor floor;
     private readonly StructureStock stock;
@@ -51,8 +54,8 @@ public class PlacementState
 
     public void Rotate(bool clockwise = true)
     {
-        int sign = clockwise ? 1 : -1;
-        Facing = (Direction)((int)Facing + sign % 4);
+        int sign = clockwise ? 1 : 3;
+        Facing = (Direction)(((int)Facing + sign) % 4);
         Changed?.Invoke();
     }
 
@@ -64,9 +67,11 @@ public class PlacementState
         if (!tile.IsEmpty) return false;
         
         if (!stock.TryTake(Selected)) return false;
-        
-        // TODO: Place structure.
+
+        tile.TryPlaceStructure(Selected.Create(Facing));
         if (!stock.HasStock(Selected)) Selected = null;
+        
+        Placed?.Invoke(tile);
         Changed?.Invoke();
         return true;
     }
