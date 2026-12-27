@@ -19,7 +19,7 @@ public class Tile
         Position = position;
         Type = type;
     }
-
+    
     public void ChangeType(TileType type) => Type = type;
 
     public bool TryPlaceStructure(Structure structure)

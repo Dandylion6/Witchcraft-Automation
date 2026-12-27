@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public class Structure
 {
     public StructureDefinition Definition { get; }

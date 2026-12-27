@@ -16,10 +16,5 @@ public class LevelSession : MonoBehaviour
         Floor = floorBuilder.Build();
         StructureStock = new StructureStock(levelDefinition.CreateStock());
         Placement = new PlacementState(Floor, StructureStock);
-
-        Placement.Changed += () =>
-        {
-            Debug.Log($"Placing {Placement.Selected} at {Placement.Position} facing {Placement.Facing}.");
-        };
     }
 }

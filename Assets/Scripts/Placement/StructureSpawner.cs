@@ -23,22 +23,19 @@ public class StructureSpawner : MonoBehaviour
         if (tile.IsEmpty) return;
         if (structures.ContainsKey(tile.Position))
         {
-            Despawn(tile);
+            Despawn(tile.Position);
         }
         
-        Vector3 position = new(tile.Position.x + 0.5f, 0.0f, tile.Position.y + 0.5f);
-        Quaternion rotation = Quaternion.Euler(0.0f, (int)tile.Structure.Facing * 90.0f, 0.0f);
+        Vector3 position = TileSpace.TileToWorld(tile.Position);
+        Quaternion rotation = TileSpace.ToRotation(tile.Structure.Facing);
         
         GameObject structureObject = Instantiate(tile.Structure.Definition.Prefab, position, rotation, transform);
         structures.Add(tile.Position, structureObject);
     }
 
-    private void Despawn(Tile tile)
+    private void Despawn(Vector2Int tilePosition)
     {
-        if (tile.IsEmpty) return;
-        if (!structures.TryGetValue(tile.Position, out GameObject oldStructure)) return;
-
+        if (!structures.Remove(tilePosition, out GameObject oldStructure)) return;
         Destroy(oldStructure);
-        structures.Remove(tile.Position);
     }
 }
