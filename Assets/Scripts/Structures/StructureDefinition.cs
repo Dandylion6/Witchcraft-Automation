@@ -7,10 +7,12 @@ public class StructureDefinition : ScriptableObject
     [SerializeField] private string displayName = "New Structure";
     [SerializeField] [TextArea] private string description = "A new structure.";
     [SerializeField] private GameObject prefab;
+    [SerializeField] [Min(0.0f)] private float height = 1.0f;
     
     public string DisplayName => displayName;
     public string Description => description;
     public GameObject Prefab => prefab;
+    public float Height => height;
 
     public Structure Create(Direction facing) => new(this, facing);
 }

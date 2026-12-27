@@ -71,7 +71,9 @@ public class PlacementPreview : MonoBehaviour
             return;
         }
 
-        targetPosition = TileSpace.TileToWorld(tilePosition, hoverHeight);
+        bool alreadyOccupied = session.Floor.TryGetTile(tilePosition, out Tile tile) && !tile.IsEmpty;
+        float height = alreadyOccupied ? tile.Structure.Definition.Height : 0.0f;
+        targetPosition = TileSpace.TileToWorld(tilePosition, height + hoverHeight);
         
         if (preview.activeSelf) return;
         
