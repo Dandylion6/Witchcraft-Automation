@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Motion", menuName = "Objects/Structure Motion")]
+[CreateAssetMenu(fileName = "New_Motion", menuName = "Objects/Structure Motion")]
 public class StructureMotionDefinition : ScriptableObject
 {
     [Header("Spring")]

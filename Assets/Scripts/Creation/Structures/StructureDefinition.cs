@@ -1,7 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New_Structure", menuName = "Objects/Structures/Structure")]
-public class StructureDefinition : ScriptableObject
+public abstract class StructureDefinition : ScriptableObject
 {
     [Header("Display Info")]
     [SerializeField] private string displayName = "New Structure";
@@ -10,11 +10,20 @@ public class StructureDefinition : ScriptableObject
     [SerializeField] [Min(0.0f)] private float height = 1.0f;
     [SerializeField] private StructureMotionDefinition motionDefinition;
     
+    [Header("Properties")]
+    [SerializeField] private Sides inputSides;
+    [SerializeField] private Sides outputSides;
+    
     public string DisplayName => displayName;
     public string Description => description;
     public GameObject Prefab => prefab;
     public float Height => height;
     public StructureMotionDefinition MotionDefinition => motionDefinition;
+    
+    public Sides InputSides => inputSides;
+    public Sides OutputSides => outputSides;
 
-    public Structure Create(Direction facing) => new(this, facing);
+    public virtual Structure Create(Direction facing) => new(this, facing);
+
+    public abstract void Evaluate(Structure structure, CreationStream stream);
 }

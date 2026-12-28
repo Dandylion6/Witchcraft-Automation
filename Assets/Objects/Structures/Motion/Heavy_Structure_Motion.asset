@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ebece75930d7314ba62931ddf3df32d, type: 3}
   m_Name: Heavy_Structure_Motion
   m_EditorClassIdentifier: Assembly-CSharp::StructureMotionDefinition
-  stiffness: 300
-  damping: 18
-  tiltStrength: 2
+  stiffness: 180
+  damping: 19
+  tiltStrength: 1.5
   maxTilt: 15
-  moveStretch: 0.03
-  maxStretch: 0.3
+  moveStretch: 0.018
+  maxStretch: 0.2
   minScale: 0.1

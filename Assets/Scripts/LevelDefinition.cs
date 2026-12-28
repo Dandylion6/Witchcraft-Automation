@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Level", menuName = "Objects/Level")]
+[CreateAssetMenu(fileName = "New_Level", menuName = "Objects/Level")]
 public class LevelDefinition : ScriptableObject
 {
     [Header("Level")]
