@@ -5,6 +5,10 @@ using UnityEngine;
 public class StructureSpawner : MonoBehaviour
 {
     [SerializeField] private LevelSession session;
+    [SerializeField] private PlacementPreview preview;
+    
+    [Header("Landing")]
+    [SerializeField] private float landSquashKick = 3.0f;
     
     private readonly Dictionary<Vector2Int, GameObject> structures = new();
 
@@ -21,15 +25,24 @@ public class StructureSpawner : MonoBehaviour
     private void Spawn(Tile tile)
     {
         if (tile.IsEmpty) return;
-        if (structures.ContainsKey(tile.Position))
-        {
-            Despawn(tile.Position);
-        }
+        Despawn(tile.Position);
         
         Vector3 position = TileSpace.TileToWorld(tile.Position);
         Quaternion rotation = TileSpace.ToRotation(tile.Structure.Facing);
+
+        GameObject structureObject;
+        if (preview != null && preview.TryRelease(tile.Structure.Definition, out StructureMotion motion))
+        {
+            motion.MoveTo(position);
+            motion.RotateTo(rotation.eulerAngles.y);
+            motion.Pop(-landSquashKick);
+            structureObject = motion.gameObject;
+        }
+        else
+        {
+            structureObject = Instantiate(tile.Structure.Definition.Prefab, position, rotation, transform);
+        }
         
-        GameObject structureObject = Instantiate(tile.Structure.Definition.Prefab, position, rotation, transform);
         structures.Add(tile.Position, structureObject);
     }
 
