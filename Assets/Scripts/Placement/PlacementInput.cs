@@ -7,7 +7,9 @@ public class PlacementInput : MonoBehaviour
     [SerializeField] private LevelSession session;
     [SerializeField] private TileCursor tileCursor;
 
-    private bool confirmQueued;
+    private Vector2Int? currentTilePosition;
+    private bool confirmHeld;
+    private bool confirmPressed;
     
     public void OnRotateInput(InputAction.CallbackContext context)
     {
@@ -20,25 +22,36 @@ public class PlacementInput : MonoBehaviour
 
     public void OnConfirmInput(InputAction.CallbackContext context)
     {
-        if (!session.Placement.IsPlacing) return;
-        if (context.performed)
+        if (context.canceled) confirmHeld = false;
+        else if (session.Placement.IsPlacing && context.performed)
         {
-            confirmQueued = true;
+            confirmHeld = true;
+            confirmPressed = true;
         }
     }
 
     private void Update()
     {
-        bool confirm = confirmQueued;
-        confirmQueued = false;
+        bool pressed = confirmPressed;
+        confirmPressed = false;
         
-        if (!session.Placement.IsPlacing) return;
-        session.Placement.MoveTo(tileCursor.GetTilePosition());
-
-        bool isOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-        if (confirm && !isOverUI)
+        if (!session.Placement.IsPlacing)
         {
-            session.Placement.TryPlace();
+            currentTilePosition = null;
+            return;
         }
+        
+        Vector2Int? newTilePosition = tileCursor.GetTilePosition();
+        bool positionChanged = currentTilePosition != newTilePosition;
+        if (positionChanged)
+        {
+            session.Placement.MoveTo(newTilePosition);
+            currentTilePosition = newTilePosition;
+        }
+        
+        if (!pressed && !(confirmHeld && positionChanged)) return;
+        
+        bool isOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        if (!isOverUI) session.Placement.TryPlace();
     }
 }

@@ -27,6 +27,7 @@ public class StructureMotion : MonoBehaviour
     {
         definition = newDefinition;
         baseScale = transform.localScale;
+        yaw = startYaw;
         targetYaw = startYaw;
         squash = PopShape * startPop;
     }
