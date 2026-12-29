@@ -1,15 +1,49 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 
 public class ProductionContext
 {
-    public IReadOnlyList<ProductionFlow> Inputs { get; }
+    public IReadOnlyList<ItemFlow> Inputs { get; }
     public Sides Connections { get; }
-    public Dictionary<Sides, ProductionFlow> Outputs { get; }
+    public Dictionary<Sides, List<ItemFlow>> Outputs { get; }
 
-    public ProductionContext(IReadOnlyList<ProductionFlow> inputs, Sides connections)
+    public ProductionContext(IReadOnlyList<ItemFlow> inputs, Sides connections)
     {
-        Outputs = new Dictionary<Sides, ProductionFlow>();
+        Outputs = new Dictionary<Sides, List<ItemFlow>>();
         Inputs = inputs;
         Connections = connections;
+    }
+    
+    public void AddOutput(Sides side, ItemFlow flow)
+    {
+        if (!Outputs.TryGetValue(side, out List<ItemFlow> flows))
+        {
+            flows = new List<ItemFlow>();
+            Outputs[side] = flows;
+        }
+        flows.Add(flow);
+    }
+
+    public void SplitEvenly(ItemFlow flow, Sides outputSides)
+    {
+        List<Sides> targets = outputSides.Each().ToList();
+        for (int i = 0; i < targets.Count; i++)
+        {
+            int share = flow.Rate / targets.Count;
+            if (i < flow.Rate % targets.Count) share++;
+            if (share <= 0) continue;
+            AddOutput(targets[i], new ItemFlow(flow.Item, share));
+        }
+    }
+
+    public void SplitEvenly(IEnumerable<ItemFlow> flows, Sides outputSides)
+    {
+        List<Sides> targets = outputSides.Each().ToList();
+        if (targets.Count == 0) return;
+
+        foreach (ItemFlow flow in flows)
+        {
+            SplitEvenly(flow, outputSides);
+        }
     }
 }

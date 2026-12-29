@@ -6,11 +6,8 @@ public class SourceStructureDefinition : StructureDefinition
     [SerializeField][Min(0)] private int outputRate = 1;
     [SerializeField] private ItemDefinition outputItem;
 
-    public override void Evaluate(Structure structure, ProductionContext stream)
+    public override void Evaluate(Structure structure, ProductionContext context)
     {
-        foreach (Sides sides in OutputSides.Each())
-        {
-            stream.Outputs[sides] = new ProductionFlow(outputItem, outputRate);
-        }
+        context.SplitEvenly(new ItemFlow(outputItem, outputRate), OutputSides);
     }
 }

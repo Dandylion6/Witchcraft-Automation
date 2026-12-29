@@ -13,6 +13,8 @@ public static class SidesExtensions
         return All.Where(side => sides.Has(side));
     }
 
+    public static int Count(this Sides sides) => All.Count(side => sides.Has(side));
+
     public static Sides Rotate(this Sides sides, Direction facing)
     {
         int bits = (int)sides;

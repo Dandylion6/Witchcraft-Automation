@@ -61,9 +61,12 @@ public static class ProductionSolver
 
             foreach (ProductionLink link in node.Links)
             {
-                if (node.Outputs.TryGetValue(link.Side, out ProductionFlow flow))
+                if (node.Outputs.TryGetValue(link.Side, out List<ItemFlow> flows))
                 {
-                    link.Connection.Inputs.Add(flow);
+                    foreach (ItemFlow flow in flows)
+                    {
+                        link.Connection.Inputs.Add(flow);
+                    }
                 }
 
                 link.Connection.UnsolvedInputs--;

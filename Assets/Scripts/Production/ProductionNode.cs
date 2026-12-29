@@ -17,22 +17,22 @@ public class ProductionNode
     public Tile Tile { get; }
     public Structure Structure => Tile.Structure;
     
-    public List<ProductionFlow> Inputs { get; }
-    public Dictionary<Sides, ProductionFlow> Outputs { get; private set; }
+    public List<ItemFlow> Inputs { get; }
+    public Dictionary<Sides, List<ItemFlow>> Outputs { get; private set; }
     public List<ProductionLink> Links { get; }
     
     public int UnsolvedInputs { get; set; }
 
     public ProductionNode(Tile tile)
     {
-        Inputs = new List<ProductionFlow>();
-        Outputs = new Dictionary<Sides, ProductionFlow>();
+        Inputs = new List<ItemFlow>();
+        Outputs = new Dictionary<Sides, List<ItemFlow>>();
         Links = new List<ProductionLink>();
         Tile = tile;
     }
 
-    public void SetOutputs(IReadOnlyDictionary<Sides, ProductionFlow> outputs)
+    public void SetOutputs(IReadOnlyDictionary<Sides, List<ItemFlow>> outputs)
     {
-        Outputs = new Dictionary<Sides, ProductionFlow>(outputs);
+        Outputs = new Dictionary<Sides, List<ItemFlow>>(outputs);
     }
 }

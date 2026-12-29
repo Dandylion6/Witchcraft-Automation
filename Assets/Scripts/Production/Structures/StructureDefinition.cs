@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class StructureDefinition : ScriptableObject
@@ -26,5 +25,5 @@ public abstract class StructureDefinition : ScriptableObject
     
     public virtual Structure Create(Direction facing) => new(this, facing);
 
-    public abstract void Evaluate(Structure structure, ProductionContext stream);
+    public abstract void Evaluate(Structure structure, ProductionContext context);
 }
