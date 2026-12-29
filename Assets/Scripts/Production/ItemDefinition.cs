@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Item", menuName = "Objects/Item")]
+[CreateAssetMenu(fileName = "New_Item", menuName = "Objects/Production/Item")]
 public class ItemDefinition : ScriptableObject
 {
     [Header("Info")]

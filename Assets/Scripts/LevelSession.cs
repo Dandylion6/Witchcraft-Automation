@@ -32,6 +32,11 @@ public class LevelSession : MonoBehaviour
     }
 
     private void OnPlacementChanged(Tile tile) => RebuildBlueprint();
-    
-    private void RebuildBlueprint() => Blueprint = ProductionSolver.Solve(Floor);
+
+    private void RebuildBlueprint()
+    {
+        Blueprint = ProductionSolver.Solve(Floor);
+        if (!levelDefinition.IsRequirementMet(Blueprint.Delivered)) return;
+        Debug.Log("Level completed!");
+    }
 }

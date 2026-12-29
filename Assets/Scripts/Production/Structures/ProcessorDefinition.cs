@@ -2,7 +2,8 @@
 using System.Linq;
 using UnityEngine;
 
-public class ProcessorStructureDefinition : StructureDefinition
+[CreateAssetMenu(fileName = "New_Processor_Structure", menuName = "Objects/Production/Structures/Processor")]
+public class ProcessorDefinition : StructureDefinition
 {
     [Header("Processor")] 
     [SerializeField] private RecipeDefinition[] recipes;

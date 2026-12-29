@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b85383a10524592b434285e2210118a, type: 3}
+  m_Name: Test_Herb_Spawner_Structure
+  m_EditorClassIdentifier: Assembly-CSharp::SourceDefinition
+  displayName: Herb Garden
+  description: A new structure.
+  prefab: {fileID: 0}
+  height: 1
+  motionDefinition: {fileID: 11400000, guid: fde0144ee72e43d4a9e645142d9c7290, type: 2}
+  outputSides: 1
+  output:
+    item: {fileID: 11400000, guid: 5e2c0d9b7ad48194db743e31798e2313, type: 2}
+    rate: 60

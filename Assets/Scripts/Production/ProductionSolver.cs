@@ -13,7 +13,14 @@ public static class ProductionSolver
         }
         
         bool isSolved = EvaluateInOrder(nodes.Values);
-        return new ProductionBlueprint(nodes, isSolved);
+        if (!isSolved) return new ProductionBlueprint(nodes, null);
+        
+        IEnumerable<ItemFlow> arrivals = nodes.Values
+            .Where(node => node.Structure.Definition is DeliveryDefinition)
+            .SelectMany(node => node.Inputs)
+            .Where(flow => flow.Rate > 0);
+
+        return new ProductionBlueprint(nodes, ItemFlow.SumByItem(arrivals));
     }
 
     private static Dictionary<Vector2Int, ProductionNode> CreateNodes(Floor floor)

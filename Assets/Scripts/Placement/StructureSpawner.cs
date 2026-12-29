@@ -51,4 +51,16 @@ public class StructureSpawner : MonoBehaviour
         if (!structures.Remove(tilePosition, out GameObject oldStructure)) return;
         Destroy(oldStructure);
     }
+    
+    private void OnDrawGizmos()
+    {
+        if (!Application.isPlaying) return;
+        if (!session.Placement.IsPlacing) return;
+
+        Gizmos.color = Color.yellow;
+        foreach (GameObject structure in structures.Values)
+        {
+            Gizmos.DrawSphere(structure.transform.position + structure.transform.forward, 0.2f);
+        }
+    }
 }

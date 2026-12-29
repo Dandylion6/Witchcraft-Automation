@@ -96,4 +96,14 @@ public class PlacementPreview : MonoBehaviour
         preview = null;
         previewDefinition = null;
     }
+    
+    private void OnDrawGizmos()
+    {
+        if (!Application.isPlaying) return;
+        if (!session.Placement.IsPlacing) return;
+        if (preview == null) return;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawSphere(preview.transform.position + preview.transform.forward, 0.2f);
+    }
 }

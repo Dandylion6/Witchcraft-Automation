@@ -10,7 +10,7 @@ public abstract class StructureDefinition : ScriptableObject
     [SerializeField] private StructureMotionDefinition motionDefinition;
     
     [Header("Properties")]
-    [SerializeField] private Sides outputSides;
+    [SerializeField] private Sides outputSides = Sides.Front;
     
     public string DisplayName => displayName;
     public string Description => description;

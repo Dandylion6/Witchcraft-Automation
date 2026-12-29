@@ -6,6 +6,7 @@ public class LevelDefinition : ScriptableObject
 {
     [Header("Level")]
     [SerializeField] private List<StartingStock> levelStock;
+    [SerializeField] private ItemFlow[] requirements;
 
     public Dictionary<StructureDefinition, int> CreateStock()
     {
@@ -16,6 +17,18 @@ public class LevelDefinition : ScriptableObject
         }
         
         return structures;
+    }
+
+    public bool IsRequirementMet(IReadOnlyDictionary<ItemDefinition, int> delivered)
+    {
+        if (delivered.Count != requirements.Length) return false;
+
+        foreach (ItemFlow requirement in requirements)
+        {
+            if (!delivered.TryGetValue(requirement.Item, out int rate)) return false;
+            if (rate < requirement.Rate) return false;
+        }
+        return true;
     }
 }
 

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New_Recipe", menuName = "Objects/Recipe")]
+[CreateAssetMenu(fileName = "New_Recipe", menuName = "Objects/Production/Recipe")]
 public class RecipeDefinition : ScriptableObject
 {
     [Header("Recipe")]
