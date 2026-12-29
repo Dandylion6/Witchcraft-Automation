@@ -11,7 +11,6 @@ public abstract class StructureDefinition : ScriptableObject
     [SerializeField] private StructureMotionDefinition motionDefinition;
     
     [Header("Properties")]
-    [SerializeField] private Sides inputSides;
     [SerializeField] private Sides outputSides;
     
     public string DisplayName => displayName;
@@ -20,10 +19,12 @@ public abstract class StructureDefinition : ScriptableObject
     public float Height => height;
     public StructureMotionDefinition MotionDefinition => motionDefinition;
     
-    public Sides InputSides => inputSides;
     public Sides OutputSides => outputSides;
-
+    public Sides InputSides => Sides.All & ~outputSides;
+    
+    public virtual bool IsRouter => false;
+    
     public virtual Structure Create(Direction facing) => new(this, facing);
 
-    public abstract void Evaluate(Structure structure, CreationStream stream);
+    public abstract void Evaluate(Structure structure, ProductionContext stream);
 }
