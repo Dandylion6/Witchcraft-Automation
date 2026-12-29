@@ -92,7 +92,9 @@ public static class ProductionSolver
         ProductionContext context = new(node.Inputs, connections);
         
         node.Structure.Definition.Evaluate(node.Structure, context);
+        
         node.SetOutputs(context.Outputs);
+        node.HasSpill = context.HasSpill;
     }
 
     private static bool CanSupply(Structure from, Structure to) => from.Definition.IsRouter || to.Definition.IsRouter;

@@ -6,6 +6,7 @@ public class ProductionContext
     public IReadOnlyList<ItemFlow> Inputs { get; }
     public Sides Connections { get; }
     public Dictionary<Sides, List<ItemFlow>> Outputs { get; }
+    public bool HasSpill { get; private set; }
 
     public ProductionContext(IReadOnlyList<ItemFlow> inputs, Sides connections)
     {
@@ -13,6 +14,8 @@ public class ProductionContext
         Inputs = inputs;
         Connections = connections;
     }
+
+    public void MarkSpill() => HasSpill = true;
     
     public void AddOutput(Sides side, ItemFlow flow)
     {
@@ -24,9 +27,23 @@ public class ProductionContext
         flows.Add(flow);
     }
 
+    public void AddOutput(Sides side, IEnumerable<ItemFlow> flows)
+    {
+        foreach (ItemFlow flow in flows)
+        {
+            AddOutput(side, flow);
+        }
+    }
+
     public void SplitEvenly(ItemFlow flow, Sides outputSides)
     {
         List<Sides> targets = outputSides.Each().ToList();
+        if (targets.Count == 0)
+        {
+            if (flow.Rate > 0) MarkSpill();
+            return;
+        }
+        
         for (int i = 0; i < targets.Count; i++)
         {
             int share = flow.Rate / targets.Count;
@@ -38,9 +55,6 @@ public class ProductionContext
 
     public void SplitEvenly(IEnumerable<ItemFlow> flows, Sides outputSides)
     {
-        List<Sides> targets = outputSides.Each().ToList();
-        if (targets.Count == 0) return;
-
         foreach (ItemFlow flow in flows)
         {
             SplitEvenly(flow, outputSides);

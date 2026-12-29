@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f1bd5dcfbfc4e63bc3601122fa9e98f, type: 3}
+  m_Name: Default_Trash_Structure
+  m_EditorClassIdentifier: Assembly-CSharp::TrashDefinition
+  displayName: Trash Bin
+  description: A new structure.
+  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
+  height: 1
+  motionDefinition: {fileID: 11400000, guid: 780f155447172d64098e64449528a4d7, type: 2}
+  outputSides: 0

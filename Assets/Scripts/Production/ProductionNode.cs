@@ -21,6 +21,7 @@ public class ProductionNode
     public Dictionary<Sides, List<ItemFlow>> Outputs { get; private set; }
     public List<ProductionLink> Links { get; }
     
+    public bool HasSpill { get; set; }
     public int UnsolvedInputs { get; set; }
 
     public ProductionNode(Tile tile)

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New_Router_Structure", menuName = "Objects/Production/Structures/Router")]
+[CreateAssetMenu(fileName = "New_Router_Structure", menuName = "Objects/Production/Structures/Routers/Default")]
 public class RouterDefinition : StructureDefinition
 {
     public override bool IsRouter => true;

@@ -13,5 +13,24 @@ MonoBehaviour:
   m_Name: Example_Level
   m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
   levelStock:
-  - structure: {fileID: 11400000, guid: 2088d79af4c123647b55bc0b9c9c862c, type: 2}
-    amount: 6
+  - structure: {fileID: 11400000, guid: f1b49ba77fc9d324b96618ce7cf6ef30, type: 2}
+    amount: 20
+  - structure: {fileID: 11400000, guid: 8e2f57c82a4f69244ad2b5750a884a19, type: 2}
+    amount: 2
+  - structure: {fileID: 11400000, guid: b4c87932460dec841ae75cb866443fef, type: 2}
+    amount: 2
+  - structure: {fileID: 11400000, guid: 4d02cb78c1c96f044b7dd1d9cf426b6a, type: 2}
+    amount: 1
+  - structure: {fileID: 11400000, guid: e227a26da89a9034ca458c476385e896, type: 2}
+    amount: 1
+  - structure: {fileID: 11400000, guid: aaef9b3261d0b464e81948a052b57932, type: 2}
+    amount: 2
+  - structure: {fileID: 11400000, guid: 1707ca7ce4a28114bae5cd17d0055e28, type: 2}
+    amount: 2
+  - structure: {fileID: 11400000, guid: 46258cd9148054b43a5e2db4f7f99949, type: 2}
+    amount: 2
+  - structure: {fileID: 11400000, guid: fce4dbbd40234564097770e28a2fab18, type: 2}
+    amount: 2
+  requirements:
+  - item: {fileID: 11400000, guid: f7a4bf5b9f7155a4889992a86093a20e, type: 2}
+    rate: 30

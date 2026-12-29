@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb78c7576a2679d4a9742b89551ca961, type: 3}
+  m_Name: Healing_Potion_Brewing
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeDefinition
+  description: A new recipe.
+  ingredients:
+  - item: {fileID: 11400000, guid: d5cb7f253b74bac4d8b325e43297e027, type: 2}
+    rate: 15
+  - item: {fileID: 11400000, guid: 6a288966a515a7442946e02a474aff32, type: 2}
+    rate: 15
+  products:
+  - item: {fileID: 11400000, guid: f7a4bf5b9f7155a4889992a86093a20e, type: 2}
+    rate: 15
+  - item: {fileID: 11400000, guid: 7ff2481000cacb541aabfa5123faeebf, type: 2}
+    rate: 15

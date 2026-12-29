@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ac21623212bf1544a6f80ae9aab6513, type: 3}
   m_Name: Default_Conveyor_Structure
   m_EditorClassIdentifier: Assembly-CSharp::RouterDefinition
-  displayName: New Structure
+  displayName: Conveyor Belt
   description: A new structure.
-  prefab: {fileID: 0}
+  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
   height: 1
-  motionDefinition: {fileID: 0}
+  motionDefinition: {fileID: 11400000, guid: fde0144ee72e43d4a9e645142d9c7290, type: 2}
   outputSides: 1

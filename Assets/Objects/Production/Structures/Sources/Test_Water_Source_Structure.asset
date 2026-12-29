@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1b85383a10524592b434285e2210118a, type: 3}
-  m_Name: Test_Herb_Spawner_Structure
+  m_Name: Test_Water_Source_Structure
   m_EditorClassIdentifier: Assembly-CSharp::SourceDefinition
-  displayName: Herb Garden
+  displayName: Water Pump
   description: A new structure.
-  prefab: {fileID: 0}
+  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
   height: 1
-  motionDefinition: {fileID: 11400000, guid: fde0144ee72e43d4a9e645142d9c7290, type: 2}
+  motionDefinition: {fileID: 11400000, guid: 780f155447172d64098e64449528a4d7, type: 2}
   outputSides: 1
   output:
-    item: {fileID: 11400000, guid: 5e2c0d9b7ad48194db743e31798e2313, type: 2}
+    item: {fileID: 11400000, guid: 6a288966a515a7442946e02a474aff32, type: 2}
     rate: 60

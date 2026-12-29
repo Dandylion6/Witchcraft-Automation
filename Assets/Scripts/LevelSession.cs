@@ -36,7 +36,17 @@ public class LevelSession : MonoBehaviour
     private void RebuildBlueprint()
     {
         Blueprint = ProductionSolver.Solve(Floor);
-        if (!levelDefinition.IsRequirementMet(Blueprint.Delivered)) return;
+        if (!levelDefinition.IsRequirementMet(Blueprint.Delivered))
+        {
+            string received = "";
+            foreach ((ItemDefinition item, int rate) in Blueprint.Delivered)
+            {
+                received += $"{item.DisplayName}({rate}), ";
+            }
+            Debug.Log($"Currently receiving: {received}");
+            return;
+        }
+        if (Blueprint.SpillCount > 0) return;
         Debug.Log("Level completed!");
     }
 }
