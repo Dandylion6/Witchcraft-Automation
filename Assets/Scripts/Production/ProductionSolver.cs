@@ -28,8 +28,7 @@ public static class ProductionSolver
         foreach (Sides side in structure.Definition.OutputSides.Each())
         {
             Sides worldSide = side.Rotate(structure.Facing);
-            Vector2Int offset = worldSide.ToOffset();
-            Vector2Int targetTile = from.Tile.Position + offset;
+            Vector2Int targetTile = structure.Definition.GetTargetTile(structure, from.Tile.Position, worldSide);
             
             if (!nodes.TryGetValue(targetTile, out ProductionNode to)) continue;
             

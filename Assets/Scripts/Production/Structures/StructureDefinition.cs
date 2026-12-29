@@ -25,5 +25,10 @@ public abstract class StructureDefinition : ScriptableObject
     
     public virtual Structure Create(Direction facing) => new(this, facing);
 
+    public virtual Vector2Int GetTargetTile(Structure structure, Vector2Int origin, Sides worldSide)
+    {
+        return origin + worldSide.ToOffset();
+    }
+
     public abstract void Evaluate(Structure structure, ProductionContext context);
 }

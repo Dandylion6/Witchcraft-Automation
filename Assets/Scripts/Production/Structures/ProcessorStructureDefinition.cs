@@ -31,7 +31,7 @@ public class ProcessorStructureDefinition : StructureDefinition
             products.Add(new ItemFlow(product.Item, rate));
         }
 
-        context.SplitEvenly(products, OutputSides.Rotate(structure.Facing));
+        context.SplitEvenly(products, context.Connections);
     }
 
     private bool TryFindRecipe(IReadOnlyDictionary<ItemDefinition, int> supply, out RecipeDefinition result)

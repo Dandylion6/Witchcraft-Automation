@@ -8,6 +8,6 @@ public class SourceStructureDefinition : StructureDefinition
 
     public override void Evaluate(Structure structure, ProductionContext context)
     {
-        context.SplitEvenly(new ItemFlow(outputItem, outputRate), OutputSides);
+        context.SplitEvenly(new ItemFlow(outputItem, outputRate), context.Connections);
     }
 }
