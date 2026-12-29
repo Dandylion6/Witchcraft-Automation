@@ -45,7 +45,6 @@ public class PlacementPreview : MonoBehaviour
     private void OnPlacementChanged()
     {
         PlacementState placement = session.Placement;
-        
         if (placement.Selected != previewDefinition)
         {
             Despawn();
@@ -92,7 +91,7 @@ public class PlacementPreview : MonoBehaviour
 
     private void Despawn()
     {
-        if (preview != null) Destroy(preview);
+        if (preview != null) Destroy(preview.gameObject);
         preview = null;
         previewDefinition = null;
     }

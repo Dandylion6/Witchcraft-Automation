@@ -29,7 +29,7 @@ public class StructureSpawner : MonoBehaviour
         
         Vector3 position = TileSpace.TileToWorld(tile.Position);
         Quaternion rotation = TileSpace.ToRotation(tile.Structure.Facing);
-
+        
         GameObject structureObject;
         if (preview != null && preview.TryRelease(tile.Structure.Definition, out StructureMotion motion))
         {
