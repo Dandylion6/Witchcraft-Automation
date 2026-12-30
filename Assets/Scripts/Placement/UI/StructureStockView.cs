@@ -11,8 +11,9 @@ public class StructureStockView : MonoBehaviour
 
     public void Select(StructureDefinition structure)
     {
-        PlacementState placement = session.Placement;
-        if (placement.Selected == structure) placement.Cancel();
+        Placement placement = session.Placement;
+        
+        if (placement.IsBuilding(structure)) placement.Cancel();
         else placement.Select(structure);
     }
     

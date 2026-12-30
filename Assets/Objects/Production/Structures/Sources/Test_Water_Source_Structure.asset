@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SourceDefinition
   displayName: Water Pump
   description: A new structure.
-  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
+  prefab: {fileID: 2193936466480557548, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
   height: 1
   motionDefinition: {fileID: 11400000, guid: 780f155447172d64098e64449528a4d7, type: 2}
   outputSides: 1

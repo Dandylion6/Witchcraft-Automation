@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouterDefinition
   displayName: Conveyor Belt
   description: A new structure.
-  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
+  prefab: {fileID: 7734656646255975250, guid: cc55f330102edff498095dbc1b472d74, type: 3}
   height: 1
   motionDefinition: {fileID: 11400000, guid: fde0144ee72e43d4a9e645142d9c7290, type: 2}
   outputSides: 1

@@ -9,7 +9,7 @@ public class LevelSession : MonoBehaviour
 
     public Floor Floor { get; private set; }
     public StructureStock StructureStock { get; private set; }
-    public PlacementState Placement { get; private set; }
+    public Placement Placement { get; private set; }
     
     public ProductionBlueprint Blueprint { get; private set; }
     
@@ -17,7 +17,7 @@ public class LevelSession : MonoBehaviour
     {
         Floor = floorBuilder.Build();
         StructureStock = new StructureStock(levelDefinition.CreateStock());
-        Placement = new PlacementState(Floor, StructureStock);
+        Placement = new Placement(Floor, StructureStock);
         Blueprint = ProductionSolver.Solve(Floor); // For cases where a level has pre-placed structures.
     }
 

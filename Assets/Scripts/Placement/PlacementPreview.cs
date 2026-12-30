@@ -1,54 +1,88 @@
-using System;
-using Unity.VisualScripting;
+using System.Collections;
+using System.Data;
 using UnityEngine;
 
 public class PlacementPreview : MonoBehaviour
 {
     [SerializeField] private LevelSession session;
+    [SerializeField] private StructureView view;
 
     [Header("Preview")] 
     [SerializeField] private float hoverHeight = 0.25f;
     [SerializeField] private float rotateSquashKick = 12.0f;
     [SerializeField] private float spawnSquash = -0.8f;
+    [SerializeField] private float landSquashKick = 3.0f;
     
     private StructureMotion preview;
     private StructureDefinition previewDefinition;
-
-    public bool TryRelease(StructureDefinition definition, out StructureMotion released)
-    {
-        released = null;
-        if (preview == null) return false;
-        if (previewDefinition != definition) return false;
-        
-        released = preview;
-        preview = null;
-        previewDefinition = null;
-        return true;
-    }
     
     private void OnEnable()
     {
-        session.Placement.Changed += OnPlacementChanged;
+        session.Placement.Changed += OnChanged;
         session.Placement.Placed += OnPlaced;
-        OnPlacementChanged();
+        session.Placement.PickedUp += OnPickedUp;
+        OnChanged();
     }
 
     private void OnDisable()
     {
-        session.Placement.Changed -= OnPlacementChanged;
+        session.Placement.Changed -= OnChanged;
         session.Placement.Placed -= OnPlaced;
+        session.Placement.PickedUp -= OnPickedUp;
         Despawn();
     }
 
-    private void OnPlaced(Tile tile) => Despawn();
-    
-    private void OnPlacementChanged()
+    private void OnPickedUp(Structure structure)
     {
-        PlacementState placement = session.Placement;
-        if (placement.Selected != previewDefinition)
+        if (!view.TryTake(structure, out StructureMotion motion))
+        {
+            Spawn(structure.Definition);
+            return;
+        }
+        
+        preview = motion;
+        previewDefinition = structure.Definition;
+    }
+
+    private void OnPlaced(Tile tile)
+    {
+        if (tile.IsEmpty) return;
+        
+        StructureDefinition definition = tile.Structure.Definition;
+        Vector3 position = TileSpace.TileToWorld(tile.Position);
+        float yaw = TileSpace.ToRotation(tile.Structure.Facing).eulerAngles.y;
+        
+        StructureMotion motion;
+        if (preview != null && previewDefinition == definition)
+        {
+            motion = preview;
+            preview = null;
+            previewDefinition = null;
+            
+            motion.gameObject.SetActive(true);
+            motion.MoveTo(position);
+            motion.RotateTo(yaw);
+            motion.Pop(-landSquashKick);
+        }
+        else
+        {
+            motion = view.Create(definition, yaw, spawnSquash);
+            motion.SnapTo(position);
+        }
+        
+        view.Put(tile.Structure, motion);
+    }
+    
+    private void OnChanged()
+    {
+        Placement placement = session.Placement;
+        if (placement.Mode?.Definition != previewDefinition)
         {
             Despawn();
-            if (placement.IsPlacing) Spawn(placement.Selected);
+            if (placement.IsPlacing)
+            {
+                Spawn(placement.Mode?.Definition);
+            }
         }
         
         if (preview == null) return;
@@ -79,19 +113,17 @@ public class PlacementPreview : MonoBehaviour
     private void Spawn(StructureDefinition definition)
     {
         previewDefinition = definition;
-        GameObject instance = Instantiate(definition.Prefab, transform);
         
-        preview = instance.AddComponent<StructureMotion>();
         float startYaw = TileSpace.ToRotation(session.Placement.Facing).eulerAngles.y;
-        preview.Initialize(definition.MotionDefinition, startYaw, spawnSquash);
+        preview = view.Create(definition, startYaw, spawnSquash);
         
-        instance.SetActive(false);
-        OnPlacementChanged();
+        preview.gameObject.SetActive(false);
+        OnChanged();
     }
 
     private void Despawn()
     {
-        if (preview != null) Destroy(preview.gameObject);
+        if (preview != null) preview.Despawn();
         preview = null;
         previewDefinition = null;
     }

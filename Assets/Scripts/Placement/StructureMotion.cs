@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class StructureMotion : MonoBehaviour
 {
+    private const float DespawnDuration = 0.14f;
+    private const float DespawnSwell = 1.6f;
+    
     private const float PositionTolerance = 0.001f;
     private const float SpeedTolerance = 0.01f;
     private const float AngleTolerance = 0.05f;
@@ -10,14 +13,18 @@ public class StructureMotion : MonoBehaviour
     private const float ScaleSpeedTolerance = 0.01f;
     
     private static readonly Vector3 PopShape = new(-0.5f, 0.5f, -0.5f);
-    
+
     private StructureMotionDefinition definition;
     private Vector3 baseScale;
     
     private Vector3 position, targetPosition, moveVelocity;
     private float yaw, targetYaw, yawVelocity;
     private Vector3 squash, squashVelocity;
-
+    
+    private bool awaitingDespawn;
+    private float despawnTime = 0.0f;
+    private Vector3 despawnStartScale;
+    
     private static bool IsNearZero(Vector3 value, float tolerance)
     {
         return value.sqrMagnitude < tolerance * tolerance;
@@ -35,6 +42,7 @@ public class StructureMotion : MonoBehaviour
     public void SnapTo(Vector3 worldPosition)
     {
         position = worldPosition;
+        targetPosition = worldPosition;
         moveVelocity = Vector3.zero;
         enabled = true;
         Apply();
@@ -60,6 +68,21 @@ public class StructureMotion : MonoBehaviour
         squashVelocity += PopShape * strength;
         enabled = true;
     }
+
+    public void Despawn()
+    {
+        if (awaitingDespawn) return;
+
+        if (!gameObject.activeInHierarchy)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        awaitingDespawn = true;
+        despawnStartScale = transform.localScale;
+        enabled = true;
+    }
     
     private bool IsSettled()
     {
@@ -69,9 +92,29 @@ public class StructureMotion : MonoBehaviour
         if (Mathf.Abs(yawVelocity) >= AngularSpeedTolerance) return false;
         return IsNearZero(squash, ScaleTolerance) && IsNearZero(squashVelocity, ScaleSpeedTolerance);
     }
+
+    private void UpdateDespawn()
+    {
+        despawnTime += Time.deltaTime;
+        float time = Mathf.Clamp01(despawnTime / DespawnDuration);
+
+        float ease = time * time * ((DespawnSwell + 1.0f) * time - DespawnSwell);
+        transform.localScale = despawnStartScale * (1.0f - ease);
+
+        if (time >= 1.0f)
+        {
+            Destroy(gameObject);
+        }
+    }
     
     private void Update()
     {
+        if (awaitingDespawn)
+        {
+            UpdateDespawn();
+            return;
+        }
+        
         const float maxDeltaTime = 1.0f / 30.0f;
         float deltaTime = Mathf.Min(Time.deltaTime, maxDeltaTime);
         float decay = Mathf.Exp(-definition.Damping * deltaTime);
@@ -102,6 +145,11 @@ public class StructureMotion : MonoBehaviour
 
     private void Settle()
     {
+        if (awaitingDespawn)
+        {
+            Destroy(gameObject);
+        }
+        
         position = targetPosition;
         yaw = targetYaw;
         moveVelocity = Vector3.zero;

@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 68709027}
   - component: {fileID: 68709028}
-  - component: {fileID: 68709029}
+  - component: {fileID: 68709031}
   - component: {fileID: 68709030}
   m_Layer: 0
   m_Name: Level Session
@@ -167,21 +167,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelSession
   floorBuilder: {fileID: 1604315430}
   levelDefinition: {fileID: 11400000, guid: fed5314733756124aae706e64a4455bf, type: 2}
---- !u!114 &68709029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 68709026}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 577c3b30192bd4844969f147aa884348, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StructureSpawner
-  session: {fileID: 68709028}
-  preview: {fileID: 68709030}
-  landSquashKick: 18
 --- !u!114 &68709030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,9 +180,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacementPreview
   session: {fileID: 68709028}
+  view: {fileID: 68709031}
   hoverHeight: 0.25
   rotateSquashKick: 12
   spawnSquash: -0.8
+  landSquashKick: 3
+--- !u!114 &68709031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68709026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4e8adb5c3f70354ab4c96f7606a11cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StructureView
 --- !u!1 &175284135
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,63 +1321,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3654292597161914218
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2193936466480557548, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_Name
-      value: Water Basin
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2870585758213317286, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: be80a46efbcaa3a4aba8a9cbdab66514, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1391,4 +1333,3 @@ SceneRoots:
   - {fileID: 1778677307}
   - {fileID: 1730490103}
   - {fileID: 175284138}
-  - {fileID: 3654292597161914218}

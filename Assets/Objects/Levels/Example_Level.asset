@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelDefinition
   levelStock:
   - structure: {fileID: 11400000, guid: f1b49ba77fc9d324b96618ce7cf6ef30, type: 2}
-    amount: 20
+    amount: 24
   - structure: {fileID: 11400000, guid: 8e2f57c82a4f69244ad2b5750a884a19, type: 2}
     amount: 2
   - structure: {fileID: 11400000, guid: b4c87932460dec841ae75cb866443fef, type: 2}
-    amount: 2
+    amount: 1
   - structure: {fileID: 11400000, guid: 4d02cb78c1c96f044b7dd1d9cf426b6a, type: 2}
     amount: 1
   - structure: {fileID: 11400000, guid: e227a26da89a9034ca458c476385e896, type: 2}

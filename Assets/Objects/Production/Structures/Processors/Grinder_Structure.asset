@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProcessorDefinition
   displayName: Grinder
   description: A new structure.
-  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
+  prefab: {fileID: 147413387549362481, guid: c856df2690a0173458eb714f4f6043e8, type: 3}
   height: 1
   motionDefinition: {fileID: 11400000, guid: 780f155447172d64098e64449528a4d7, type: 2}
   outputSides: 1

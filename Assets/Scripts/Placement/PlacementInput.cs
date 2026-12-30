@@ -30,16 +30,28 @@ public class PlacementInput : MonoBehaviour
         }
     }
 
+    public void OnEditInput(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        session.Placement.TryPickUp();
+    }
+
+    public void OnCancelInput(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        session.Placement.Cancel();
+    }
+
+    public void OnReturnInput(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        session.Placement.TryReturn();
+    }
+
     private void Update()
     {
         bool pressed = confirmPressed;
         confirmPressed = false;
-        
-        if (!session.Placement.IsPlacing)
-        {
-            currentTilePosition = null;
-            return;
-        }
         
         Vector2Int? newTilePosition = tileCursor.GetTilePosition();
         bool positionChanged = currentTilePosition != newTilePosition;

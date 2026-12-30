@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RouterDefinition
   displayName: Splitter
   description: A new structure.
-  prefab: {fileID: 7245624126100389914, guid: 12f9326fb2f2cb94ca85e89e21a3677c, type: 3}
+  prefab: {fileID: 6532745168146217520, guid: 154592b443ff8ff4b98953acbd73e4d0, type: 3}
   height: 1
   motionDefinition: {fileID: 11400000, guid: fde0144ee72e43d4a9e645142d9c7290, type: 2}
   outputSides: 10
